@@ -1,0 +1,210 @@
+/* src/components/HajBookingsList.css */
+
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap');
+
+:root {
+  --primary-color: #00d9ff;
+  --dark-bg: rgba(23, 28, 44, 0.7);
+  --header-bg: rgba(38, 56, 82, 0.9);
+  --text-light: #eceff1;
+  /* Status Colors */
+  --yellow-accent: #fbc02d; /* pending */
+  --green-accent: #2ecc71;  /* approved */
+  --red-accent: #e74c3c;    /* rejected */
+  --grey-accent: #95a5a6;   /* processed */
+}
+
+.haj-bookings-container {
+  max-width: 90%;
+  margin: 2rem auto;
+  padding: 30px 40px;
+  direction: rtl;
+  font-family: 'Tajawal', sans-serif;
+  background: var(--dark-bg);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  color: var(--text-light);
+}
+
+.haj-bookings-container h2 {
+  font-size: 2.2rem;
+  color: var(--text-light);
+  font-weight: 700;
+  text-shadow: 0 0 10px rgba(0, 217, 255, 0.5);
+  margin-bottom: 25px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(0, 217, 255, 0.2);
+}
+
+.haj-bookings-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.haj-bookings-table th,
+.haj-bookings-table td {
+  padding: 15px 12px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.haj-bookings-table thead tr {
+  background-color: var(--header-bg);
+}
+
+.haj-bookings-table th {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+.haj-bookings-table tbody tr {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  transition: background-color 0.2s ease-in-out;
+}
+
+.haj-bookings-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.haj-bookings-table tbody tr:hover {
+  background-color: rgba(0, 184, 212, 0.08);
+}
+
+/* --- بداية الإضافات الجديدة --- */
+
+/* 1. شارات الحالة الملونة */
+.status-badge {
+  padding: 5px 15px;
+  border-radius: 20px;
+  font-weight: 500;
+  font-size: 0.9rem;
+  min-width: 90px;
+  display: inline-block;
+  text-align: center;
+  text-transform: capitalize;
+  color: white;
+  border: 1px solid transparent;
+}
+
+.status-pending { background-color: transparent; border-color: var(--yellow-accent); color: var(--yellow-accent); }
+.status-approved { background-color: transparent; border-color: var(--green-accent); color: var(--green-accent); }
+.status-rejected { background-color: transparent; border-color: var(--red-accent); color: var(--red-accent); }
+
+.status-processed {
+  color: var(--grey-accent);
+  font-style: italic;
+}
+
+
+/* 2. أزرار الإجراءات */
+.action-buttons-cell {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.action-btn {
+  padding: 8px 16px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-family: 'Tajawal', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  color: white;
+}
+
+.action-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.btn-approve {
+  background-color: var(--green-accent);
+}
+.btn-approve:hover {
+  background-color: #27ae60;
+  box-shadow: 0 4px 20px rgba(46, 204, 113, 0.4);
+}
+
+.btn-reject {
+  background-color: var(--red-accent);
+}
+.btn-reject:hover {
+  background-color: #c0392b;
+  box-shadow: 0 4px 20px rgba(231, 76, 60, 0.4);
+}
+
+/* 3. نافذة الرفض (Modal) */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(5px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  direction: ltr; /* To make the modal itself LTR for better alignment */
+}
+
+.modal {
+  background: var(--dark-bg);
+  padding: 30px;
+  border-radius: 15px;
+  width: 90%;
+  max-width: 450px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  color: var(--text-light);
+  direction: rtl; /* Set direction back to RTL for the content */
+}
+
+.modal h3 {
+  color: var(--primary-color);
+  margin-top: 0;
+  margin-bottom: 20px;
+  font-size: 1.5rem;
+}
+
+.modal textarea {
+  width: 100%;
+  height: 100px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(0, 0, 0, 0.2);
+  color: var(--text-light);
+  font-family: 'Tajawal', sans-serif;
+  resize: vertical;
+  margin-bottom: 20px;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 15px;
+}
+
+.loading-spinner {
+    border: 4px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top: 4px solid var(--primary-color);
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin: 4rem auto;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}

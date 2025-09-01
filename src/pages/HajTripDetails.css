@@ -1,0 +1,123 @@
+/* HajTripDetails.css - التصميم المحدّث والمتفاعل */
+
+/* --- استيراد الخط لتوحيد الواجهة --- */
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap');
+
+/* --- حاوية الصفحة الكاملة لتوسيط البطاقة --- */
+.details-page-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 90vh; /* يضمن التوسيط العمودي */
+  padding: 2rem;
+  font-family: 'Tajawal', sans-serif;
+  color: #e6f1ff;
+  animation: fadeIn 0.5s ease-out; /* تأثير ظهور لطيف */
+}
+
+/* --- بطاقة التفاصيل الزجاجية --- */
+.details-card {
+  width: 100%;
+  max-width: 650px; /* تحديد عرض أقصى للبطاقة */
+  background: rgba(14, 24, 41, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  border-radius: 16px;
+  padding: 40px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+/* --- عنوان البطاقة المتوهج --- */
+.details-title {
+  text-align: center;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 0 12px rgba(0, 212, 255, 0.7);
+  margin-bottom: 2.5rem;
+  position: relative;
+  padding-bottom: 15px;
+}
+
+/* خط تزييني أسفل العنوان */
+.details-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #00d4ff, transparent);
+  border-radius: 2px;
+}
+
+/* --- شبكة لعرض التفاصيل بشكل منظم --- */
+.details-grid {
+  display: grid;
+  grid-template-columns: auto 1fr; /* عمود للتسمية وعمود للقيمة */
+  gap: 20px;
+  margin-bottom: 2.5rem;
+}
+
+.detail-label {
+  font-weight: 700;
+  color: #00d4ff; /* لون مميز للتسميات */
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 10px; /* مسافة بين الأيقونة والنص */
+}
+
+.detail-value {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #e6f1ff;
+  text-align: right; /* محاذاة القيم لليمين */
+}
+
+/* --- زر الرجوع --- */
+.back-button {
+  width: 100%;
+  background: transparent;
+  border: 2px solid #00d4ff;
+  color: #00d4ff;
+  padding: 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1.1rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.3s ease;
+}
+
+.back-button:hover {
+  background: #00d4ff;
+  color: #0e1829; /* لون الخلفية الداكن */
+  box-shadow: 0 0 20px #00d4ff;
+  transform: translateY(-3px);
+}
+
+/* --- رسائل التحميل والخطأ --- */
+.status-message {
+  font-size: 1.5rem;
+  text-align: center;
+  font-weight: 500;
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+}
+
+/* --- أنيميشن الظهور --- */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

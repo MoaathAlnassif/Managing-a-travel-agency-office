@@ -1,0 +1,117 @@
+/* src/pages/BookingDetails.css */
+
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap');
+
+:root {
+  --primary-color: #00d9ff;
+  --dark-bg: rgba(23, 28, 44, 0.7);
+  --header-bg: rgba(38, 56, 82, 0.9);
+  --text-light: #eceff1;
+  --text-secondary: #bdc3c7;
+  --border-light: rgba(255, 255, 255, 0.1);
+}
+
+.booking-details-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 70px); /* يملأ الشاشة ما عدا ارتفاع الشريط العلوي */
+  padding: 2rem;
+  direction: rtl;
+  font-family: 'Tajawal', sans-serif;
+}
+
+.details-card {
+  width: 100%;
+  max-width: 650px;
+  padding: 35px 45px;
+
+  /* Glassmorphism Effect */
+  background: var(--dark-bg);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-radius: 20px;
+  border: 1px solid var(--border-light);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  
+  color: var(--text-light);
+  display: flex;
+  flex-direction: column;
+}
+
+.details-card-header h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: white;
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(0, 217, 255, 0.2);
+  text-shadow: 0 0 10px rgba(0, 217, 255, 0.5);
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin-bottom: 35px;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  background: rgba(0, 0, 0, 0.2);
+  padding: 15px;
+  border-radius: 10px;
+  border-left: 4px solid var(--primary-color);
+}
+
+.detail-item .label {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.detail-item .value {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-light);
+  word-wrap: break-word;
+}
+
+/* زر الرجوع */
+.back-button {
+  background: linear-gradient(90deg, #00c6ff, #0072ff);
+  border: none;
+  color: white;
+  padding: 15px 30px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  font-family: 'Tajawal', sans-serif;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 198, 255, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: auto; /* يدفعه للأسفل */
+  text-decoration: none;
+}
+
+.back-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0, 198, 255, 0.6);
+}
+
+/* تنسيق رسائل التحميل والخطأ */
+.loading-message,
+.error-message {
+  color: white;
+  text-align: center;
+  font-size: 1.5rem;
+  padding: 4rem 0;
+}

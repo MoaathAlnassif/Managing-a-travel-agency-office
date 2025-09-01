@@ -1,0 +1,149 @@
+/* pages/AddFlight.css */
+
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap');
+
+:root {
+  --green-accent: #2ecc71;  /* لون أخضر مميز لصفحات الإضافة */
+  --primary-color: #00d9ff; /* اللون السماوي الساطع للعناوين */
+  --dark-bg: #171c2c;      /* لون الخلفية الداكن للبطاقة */
+  --input-bg: #1f2639;     /* لون خلفية حقول الإدخال */
+  --text-light: #f0f0f0;   /* لون النص الفاتح */
+}
+
+.add-flight-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 60px);
+  padding: 2rem;
+  font-family: 'Tajawal', sans-serif;
+  direction: rtl;
+}
+
+.add-flight-form {
+  width: 100%;
+  max-width: 700px; /* يمكن زيادة العرض قليلاً لكثرة الحقول */
+  background: var(--dark-bg);
+  padding: 35px 45px;
+  border-radius: 25px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4), 
+              0 0 20px rgba(46, 204, 113, 0.3); /* ظل أخضر */
+  border: 1px solid rgba(46, 204, 113, 0.3);
+  
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 18px 15px; /* تقليل المسافة بين الصفوف قليلاً */
+  align-items: center;
+}
+
+.form-title {
+  grid-column: 1 / -1;
+  color: var(--text-light);
+  font-size: 2.2rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 15px;
+  position: relative;
+}
+
+.form-title::after {
+  content: '';
+  display: block;
+  width: 90px;
+  height: 4px;
+  background: var(--green-accent);
+  border-radius: 2px;
+  margin: 12px auto 0;
+  box-shadow: 0 0 10px var(--green-accent);
+}
+
+.add-flight-form label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--primary-color);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.add-flight-form label svg {
+  font-size: 1.2rem;
+}
+
+.add-flight-form input {
+  width: 100%;
+  padding: 12px;
+  background-color: var(--input-bg);
+  border: 1px solid rgba(0, 217, 255, 0.3);
+  border-radius: 8px;
+  color: var(--text-light);
+  font-size: 1rem;
+  font-family: 'Tajawal', sans-serif;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+.add-flight-form input:focus {
+  border-color: var(--green-accent);
+  box-shadow: 0 0 10px rgba(46, 204, 113, 0.5);
+}
+
+/* لجعل أيقونات التقويم والوقت باللون الفاتح */
+input[type="datetime-local"] {
+  color-scheme: dark;
+}
+
+.submit-btn {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 16px;
+  background: var(--green-accent);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  box-shadow: 0 0 15px rgba(46, 204, 113, 0.5);
+}
+
+.submit-btn:hover {
+  background-color: #27ae60;
+  transform: scale(1.02);
+  box-shadow: 0 0 25px rgba(46, 204, 113, 0.7);
+}
+
+.add-flight-form select {
+  width: 100%;
+  padding: 12px;
+  background-color: var(--input-bg);
+  border: 1px solid rgba(0, 217, 255, 0.3);
+  border-radius: 8px;
+  color: var(--text-light);
+  font-size: 1rem;
+  font-family: 'Tajawal', sans-serif;
+  transition: all 0.3s ease;
+  outline: none;
+  appearance: none; /* إخفاء السهم الافتراضي */
+  cursor: pointer;
+}
+
+.add-flight-form select:focus {
+  border-color: var(--green-accent);
+  box-shadow: 0 0 10px rgba(46, 204, 113, 0.5);
+}
+
+/* سهم مخصص للـ select */
+.add-flight-form select::-ms-expand {
+  display: none;
+}
+
+.add-flight-form select option {
+  background-color: var(--input-bg);
+  color: var(--text-light);
+}

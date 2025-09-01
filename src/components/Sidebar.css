@@ -1,0 +1,185 @@
+/* SidebarInteractive.css (النسخة النهائية المعدلة) */
+
+/* --- استيراد خط عصري --- */
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap');
+
+.sidebar {
+  position: fixed; /* لتثبيت الشريط الجانبي على الشاشة */
+  top: 0;
+  left: 0;
+  height: 100vh; /* يملأ ارتفاع الشاشة بالكامل */
+  width: 250px;
+  background: rgba(14, 24, 41, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-right: 1px solid rgba(0, 212, 255, 0.2);
+  color: #e6f1ff;
+  display: flex; /* لتمكين Flexbox لتوزيع العناصر الداخلية */
+  flex-direction: column; /* لترتيب العناصر (الرأس، الروابط، التذييل) عمودياً */
+  padding: 0; /* تم نقل الـ padding للعناصر الداخلية */
+  transition: width 0.3s ease;
+  font-family: 'Tajawal', sans-serif;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
+  z-index: 1000; /* لضمان بقائه فوق المحتوى الآخر */
+}
+
+/* --- رأس الشريط الجانبي --- */
+.sidebar-header {
+  padding: 20px 25px; /* إضافة padding لتعويض الذي أزلناه من الحاوية */
+  margin-bottom: 20px;
+  flex-shrink: 0; /* لمنع الرأس من الانكماش */
+}
+
+.sidebar-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-align: center;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  letter-spacing: 1px;
+  text-shadow: 0 0 8px rgba(0, 212, 255, 0.6);
+}
+
+.sidebar-title .fa-shield-alt {
+  color: #00d4ff;
+}
+
+/* --- منطقة الروابط --- */
+.sidebar-nav {
+  flex-grow: 1;           /* يأخذ المساحة المتبقية */
+  overflow-y: auto;       /* يسمح بالتمرير */
+}
+
+/* (اختياري ولكن موصى به) تحسين شكل شريط التمرير ليتناسب مع التصميم */
+.sidebar-nav::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar-nav::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 10px 0;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 212, 255, 0.4);
+  border-radius: 10px;
+  border: 1px solid rgba(0, 212, 255, 0.6);
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(0, 212, 255, 0.7);
+}
+
+
+.sidebar-nav a {
+  color: #a7c5e8;
+  text-decoration: none;
+  padding: 15px 25px; /* هذا الـ padding مهم لتباعد الروابط */
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 1rem;
+  font-weight: 500;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  transition: color 0.4s ease;
+}
+
+.sidebar-nav a svg {
+  font-size: 1.2rem;
+  width: 25px;
+  text-align: center;
+  transition: transform 0.3s ease, text-shadow 0.3s ease;
+  flex-shrink: 0;
+}
+
+/* --- التأثير السحري عند المرور والتحديد --- */
+
+/* 1. التوهج الخلفي */
+.sidebar-nav a::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.3));
+  transform: translateX(-100%);
+  transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  z-index: -1;
+}
+
+.sidebar-nav a:hover::before,
+.sidebar-nav a.active::before {
+  transform: translateX(0);
+}
+
+/* 2. تغيير لون النص والأيقونة */
+.sidebar-nav a:hover,
+.sidebar-nav a.active {
+  color: #ffffff;
+}
+
+/* 3. الخط الجانبي المتوهج */
+.sidebar-nav a::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 4px;
+  height: 100%;
+  background-color: #00d4ff;
+  box-shadow: 0 0 10px #00d4ff, 0 0 20px #00d4ff;
+  transform: scaleY(0);
+  transform-origin: center;
+  transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.sidebar-nav a:hover::after,
+.sidebar-nav a.active::after {
+  transform: scaleY(1);
+}
+
+/* 4. حركة الأيقونة */
+.sidebar-nav a:hover svg,
+.sidebar-nav a.active svg {
+  transform: scale(1.2) rotate(5deg);
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+}
+
+
+/* --- منطقة تسجيل الخروج (Footer) --- */
+.sidebar-footer {
+  padding: 20px 25px; /* إضافة padding */
+  border-top: 1px solid rgba(0, 212, 255, 0.2);
+  flex-shrink: 0; /* لمنع التذييل من الانكماش */
+}
+
+.logout-button {
+  width: 100%;
+  background: transparent;
+  border: 2px solid #ff4d6d;
+  color: #ff4d6d;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 5px #ff4d6d, inset 0 0 5px #ff4d6d;
+}
+
+.logout-button:hover {
+  background: #ff4d6d;
+  color: #111;
+  box-shadow: 0 0 20px #ff4d6d, 0 0 30px #ff4d6d;
+  transform: translateY(-2px);
+}

@@ -1,0 +1,182 @@
+/* استخدام نفس المتغيرات من ملفك الرئيسي للاتساق */
+:root {
+  --primary-color: #00d9ff;
+  --dark-bg: rgba(23, 28, 44, 0.7);
+  --card-bg: rgba(38, 56, 82, 0.9);
+  --text-light: #eceff1;
+  --grey-accent: #7f8c8d;
+}
+
+.details-container {
+  max-width: 1000px;
+  margin: 2rem auto;
+  padding: 30px 40px;
+  direction: rtl;
+  font-family: 'Tajawal', sans-serif;
+  
+  /* Glassmorphism Effect */
+  background: var(--dark-bg);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  color: var(--text-light);
+}
+
+.details-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(0, 217, 255, 0.2);
+}
+
+.details-header h1 {
+  font-size: 2rem;
+  color: var(--text-light);
+  text-shadow: 0 0 10px rgba(0, 217, 255, 0.5);
+}
+
+.back-button {
+  padding: 10px 20px;
+  background-color: transparent;
+  color: var(--primary-color);
+  border: 2px solid var(--primary-color);
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 700;
+  transition: all 0.3s ease;
+}
+
+.back-button:hover {
+  background-color: var(--primary-color);
+  color: #111;
+  box-shadow: 0 4px 20px rgba(0, 217, 255, 0.4);
+}
+
+.details-card {
+  background: var(--card-bg);
+  border-radius: 15px;
+  padding: 25px;
+  margin-bottom: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.card-header {
+  color: var(--primary-color);
+  font-size: 1.5rem;
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  padding-right: 15px;
+  border-right: 4px solid var(--primary-color);
+}
+
+.card-content {
+  padding-right: 15px;
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 10px;
+}
+
+.detail-label {
+  font-size: 0.9rem;
+  color: var(--grey-accent);
+  margin-bottom: 5px;
+}
+
+.detail-value {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--text-light);
+}
+
+/* تخصيص شبكة المعلومات الشخصية */
+.personal-info-grid {
+  grid-template-columns: 2fr 1fr;
+  align-items: center;
+}
+
+.personal-photo-container {
+  text-align: center;
+}
+.personal-photo {
+  max-width: 180px;
+  width: 100%;
+  border-radius: 12px;
+  border: 3px solid rgba(255, 255, 255, 0.2);
+}
+.photo-caption {
+    display: block;
+    margin-top: 10px;
+    color: var(--grey-accent);
+}
+
+/* شبكة المستندات */
+.documents-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 25px;
+}
+.document-item {
+    text-align: center;
+}
+.document-item p {
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+.document-image {
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    object-fit: cover;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+.document-image:hover {
+    transform: scale(1.05);
+}
+
+/* Loader and Error States */
+.loader-container, .error-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+}
+.loader {
+  border: 5px solid #f3f3f333;
+  border-top: 5px solid var(--primary-color);
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@media (max-width: 768px) {
+  .details-header {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .personal-info-grid {
+    grid-template-columns: 1fr;
+  }
+  .personal-photo-container {
+      margin-top: 1.5rem;
+  }
+}

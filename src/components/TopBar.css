@@ -1,0 +1,89 @@
+/* src/components/TopBar.css */
+
+.topbar {
+  /* تغيير position إلى relative ليبقيه داخل تدفق أبيه */
+   position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(23, 28, 44, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(0, 217, 255, 0.1);
+
+  width: 100%;
+  height: 70px;
+  padding: 0 40px;
+  box-sizing: border-box;
+  
+  display: flex;
+  align-items: center;
+
+  /* --- بداية التعديلات --- */
+  /* تغيير justify-content لتوزيع العناصر على الجانبين */
+  justify-content: space-between; 
+  /* --- نهاية التعديلات --- */
+}
+
+.topbar-brand {
+  font-family: 'Tajawal', sans-serif;
+  font-size: 1.2rem; /* حجم خط مناسب */
+  font-weight: 700; /* خط عريض */
+  color: #eceff1; /* لون نص فاتح */
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5); /* ظل للنص لإعطاء عمق */
+  user-select: none; /* لمنع تحديد النص */
+}
+/* --- نهاية الإضافة الجديدة --- */
+
+
+/* زر الجرس */
+.topbar-icon-button {
+  background: rgba(14, 24, 41, 0.5);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  color: #a7c5e8;
+  font-size: 1.5rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+}
+
+.topbar-icon-button:hover {
+  color: #00d4ff;
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.6);
+  transform: scale(1.1);
+}
+
+/* شارة الإشعارات */
+.notification-badge {
+  position: absolute;
+  top: -2px;
+  right: -4px;
+  background-color: #ff4d6d;
+  color: white;
+  font-size: 11px;
+  font-weight: bold;
+  border-radius: 50%;
+  min-width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  border: 2px solid rgba(14, 24, 41, 0.8);
+  box-shadow: 0 0 8px #ff4d6d;
+}
+.page-content {
+  /* إضافة حشوة علوية تساوي ارتفاع الشريط العلوي */
+  padding-top: 70px;
+  padding-left: 2rem; /* مثال لإضافة هوامش أخرى */
+  padding-right: 2rem;
+  padding-bottom: 2rem;
+}

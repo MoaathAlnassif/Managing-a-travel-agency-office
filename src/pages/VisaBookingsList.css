@@ -1,0 +1,144 @@
+/* pages/VisaBookingsList.css */
+
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap');
+
+:root {
+  --purple-link: #d1b3ff;
+  --green-accept: #27ae60;
+  --yellow-pending: #f39c12;
+  --red-reject: #e74c3c;
+  --dark-bg: #2c2f48; 
+  --row-bg: #383c5c;
+  --text-light: #eceff1;
+  --text-muted: #a9b1d6;
+}
+
+.visa-bookings-list-container {
+  max-width: 95%;
+  margin: 2rem auto;
+  padding: 20px;
+  direction: rtl;
+  font-family: 'Tajawal', sans-serif;
+  background-color: var(--dark-bg);
+  border-radius: 20px;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.visa-bookings-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--text-light);
+}
+
+.visa-bookings-table th {
+  padding: 18px 15px;
+  text-align: center;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  white-space: nowrap;
+  border-bottom: 3px solid var(--dark-bg);
+}
+
+.visa-bookings-table tbody tr {
+  border-bottom: 3px solid var(--dark-bg);
+  background-color: var(--row-bg);
+}
+
+.visa-bookings-table td {
+  padding: 16px 15px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.status-badge {
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: white;
+  min-width: 110px;
+  display: inline-block;
+}
+
+.status-pending { background-color: var(--yellow-pending); color: #111; }
+.status-approved { background-color: var(--green-accept); }
+.status-rejected { background-color: var(--red-reject); }
+
+.files-cell {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+}
+
+/* --- التحسينات على روابط الملفات --- */
+.file-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--purple-link);
+  text-decoration: none;
+  font-weight: 500;
+  background-color: rgba(209, 179, 255, 0.1); /* خلفية شفافة لتبدو كبطاقة */
+  padding: 6px 12px; /* إضافة حشوة داخلية */
+  border-radius: 6px; /* حواف ناعمة */
+  transition: all 0.2s ease;
+}
+
+.file-link:hover {
+  color: white;
+  background-color: rgba(209, 179, 255, 0.2); /* تغيير الخلفية عند المرور */
+  transform: translateY(-2px); /* تأثير رفع بسيط */
+}
+
+.actions-cell {
+  white-space: nowrap;
+}
+
+.actions-cell span {
+  font-style: italic;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.action-buttons-container {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* --- التحسينات على الأزرار --- */
+.btn-accept,
+.btn-reject {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 20px; /* تغيير الحواف لتصبح دائرية (شكل كبسولة) */
+  color: white;
+  cursor: pointer;
+  font-weight: 700;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2); /* إضافة ظل خفيف */
+}
+
+.btn-accept { background-color: var(--green-accept); }
+.btn-reject { background-color: var(--red-reject); }
+
+.btn-accept:hover, .btn-reject:hover {
+  transform: translateY(-2px) scale(1.05); /* تأثير رفع وتكبير بسيط */
+  filter: brightness(1.15);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3); /* زيادة الظل عند المرور */
+}
+
+.details-loading {
+    color: white;
+    font-size: 1.5rem;
+    font-family: 'Tajawal', sans-serif;
+}

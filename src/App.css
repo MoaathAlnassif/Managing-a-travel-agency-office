@@ -1,0 +1,99 @@
+/* App.css */
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+background-color: var(--card-bg);}
+
+/* App.css */
+
+
+
+body {
+  margin: 0;
+  background-color: var(--bg-color);
+  background-image: url('E:\file_management\public\pexels-pixabay-46148.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed; /* يجعل صورة الخلفية ثابتة أثناء التمرير */
+  background-repeat: no-repeat;
+  color: var(--text-color);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow: hidden; /* يمنع ظهور شريط التمرير على الصفحة كلها */
+}
+
+
+
+
+/* الوضع النهاري */
+body[data-theme='light'] {
+  --bg-color: #f4f4f4;
+  --text-color: #222;
+  --card-bg: #ffffff;
+  --sidebar-bg: #ffffff;
+  --sidebar-text: #333;
+  --border-color: #ddd;
+  --button-bg: #e0e0e0;
+  --button-text: #000;
+}
+
+/* الوضع الليلي */
+body[data-theme='dark'] {
+  --bg-color: #1c1c1c;
+  --text-color: #f5f5f5;
+  --card-bg: #2b2b2b;
+  --sidebar-bg: #1e1e1e;
+  --sidebar-text: #e0e0e0;
+  --border-color: #444;
+  --button-bg: #333;
+  --button-text: #f5f5f5;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.app-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.app-content {
+  margin-left: 250px; /* << لإزاحة المحتوى بمقدار عرض الشريط الجانبي */
+  height: 100vh;      /* << لجعل ارتفاعه يملأ الشاشة */
+  overflow-y: auto;   /* << **الأهم**: لجعل التمرير يحدث هنا فقط */
+  
+  /* --- الخصائص الأصلية تبقى كما هي --- */
+  flex: 1; /* يمكنك إزالة هذا السطر، لم يعد له تأثير كبير */
+  padding: 2rem;
+  /* background-color: var(--bg-color); */ /* ملاحظة بالأسفل */
+  color: var(--text-color);
+}
+
+/* زر تبديل الوضع */
+.theme-toggle {
+  margin-top: 2rem;
+  padding: 10px 15px;
+  border: none;
+  background-color: var(--button-bg);
+  color: var(--button-text);
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* جدول أو صناديق بيانات */
+.user-details-box,
+.card,
+table {
+  background-color: var(--card-bg);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
